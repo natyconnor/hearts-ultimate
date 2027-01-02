@@ -19,8 +19,6 @@
     "test:ui": "vitest --ui"
   },
   "dependencies": {
-    "@auth/core": "^0.41.3",
-    "@convex-dev/auth": "^0.0.101",
     "clsx": "^2.1.1",
     "convex": "^1.52.0",
     "framer-motion": "^15.1.0",

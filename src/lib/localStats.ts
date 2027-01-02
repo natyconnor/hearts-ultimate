@@ -1,11 +1,15 @@
 /**
  * Local Stats Storage
  *
- * Tracks game statistics in localStorage for anonymous users.
- * When a user signs up, these can be migrated to their account.
+ * Tracks a player's game statistics in this browser.
  */
 
-import type { UserStats } from "../contexts/authContextDef";
+export interface UserStats {
+  gamesPlayed: number;
+  gamesWon: number;
+  totalPointsTaken: number;
+  moonsShot: number;
+}
 
 const LOCAL_STATS_KEY = "hearts_local_stats";
 
@@ -24,14 +28,6 @@ export function saveLocalStats(stats: UserStats): void {
     localStorage.setItem(LOCAL_STATS_KEY, JSON.stringify(stats));
   } catch {
     // localStorage might be full or disabled
-  }
-}
-
-export function clearLocalStats(): void {
-  try {
-    localStorage.removeItem(LOCAL_STATS_KEY);
-  } catch {
-    // ignore
   }
 }
 

@@ -29,7 +29,7 @@ The Hard AI plays like an experienced human with these advanced behaviors:
 |----------|------------|
 | **Frontend** | React 19, TypeScript, Vite |
 | **Styling** | Tailwind CSS 4, Framer Motion |
-| **Backend** | [Convex](https://convex.dev) (reactive database + auth) |
+| **Backend** | [Convex](https://convex.dev) (reactive database) |
 | **State** | Zustand |
 | **Hosting** | Vercel |
 

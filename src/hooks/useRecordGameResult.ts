@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
-import { useGameStats } from "./useGameStats";
-import { useAuth } from "./useAuth";
+import { recordLocalGameResult } from "../lib/localStats";
 import type { GameState } from "../types/game";
 
 interface UseRecordGameResultProps {
@@ -13,18 +12,13 @@ interface UseRecordGameResultProps {
  * Automatically records game results when a game ends.
  * - Only records for human players (not AI, not spectators)
  * - Only records once per game (tracks last recorded game)
- * - Records silently in background (doesn't affect UX)
- * - Anonymous users: stats saved to localStorage
- * - Authenticated users: stats saved to Convex
+ * - Stats are saved in this browser only
  */
 export function useRecordGameResult({
   gameState,
   currentPlayerId,
   showGameEnd,
 }: UseRecordGameResultProps) {
-  const { recordGameResult } = useGameStats();
-  const { refreshStats } = useAuth();
-
   // Track which game we've recorded to avoid duplicates
   // Using a combination of round number + scores as a simple game identifier
   const lastRecordedGameRef = useRef<string | null>(null);
@@ -70,13 +64,10 @@ export function useRecordGameResult({
 
     lastRecordedGameRef.current = gameId;
 
-    recordGameResult({
+    recordLocalGameResult({
       won,
       pointsTaken,
       shotTheMoon,
     });
-
-    // Trigger a refresh so the UI updates with new local stats
-    refreshStats();
-  }, [showGameEnd, gameState, currentPlayerId, recordGameResult, refreshStats]);
+  }, [showGameEnd, gameState, currentPlayerId]);
 }
