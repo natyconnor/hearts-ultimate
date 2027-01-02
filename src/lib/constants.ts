@@ -33,7 +33,7 @@ export const GAME_CONFIG = {
 } as const;
 
 // Player connection/disconnection settings
-// Uses Supabase Presence for real-time disconnect detection
+// Uses Convex presence heartbeats for real-time disconnect detection
 export const CONNECTION_CONFIG = {
   /**
    * Delay before starting to check for disconnections (ms).

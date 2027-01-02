@@ -8,13 +8,10 @@
  * @module
  */
 
-import type * as auth from "../auth.js";
 import type * as cleanup from "../cleanup.js";
 import type * as crons from "../crons.js";
-import type * as http from "../http.js";
 import type * as presence from "../presence.js";
 import type * as rooms from "../rooms.js";
-import type * as stats from "../stats.js";
 
 import type {
   ApiFromModules,
@@ -23,13 +20,10 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
-  auth: typeof auth;
   cleanup: typeof cleanup;
   crons: typeof crons;
-  http: typeof http;
   presence: typeof presence;
   rooms: typeof rooms;
-  stats: typeof stats;
 }>;
 
 /**

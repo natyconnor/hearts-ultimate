@@ -1,9 +1,7 @@
 import { createBrowserRouter, RouterProvider, Outlet } from "react-router";
-import { ConvexAuthProvider } from "@convex-dev/auth/react";
-import { ConvexReactClient } from "convex/react";
+import { ConvexProvider, ConvexReactClient } from "convex/react";
 import { Home } from "./pages/Home";
 import { GameRoom } from "./pages/GameRoom";
-import { AuthProvider } from "./contexts/AuthContext";
 
 const convex = new ConvexReactClient(import.meta.env.VITE_CONVEX_URL as string);
 
@@ -30,11 +28,9 @@ const router = createBrowserRouter([
 
 function App() {
   return (
-    <ConvexAuthProvider client={convex}>
-      <AuthProvider>
-        <RouterProvider router={router} />
-      </AuthProvider>
-    </ConvexAuthProvider>
+    <ConvexProvider client={convex}>
+      <RouterProvider router={router} />
+    </ConvexProvider>
   );
 }
 

@@ -1,11 +1,7 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
-import { authTables } from "@convex-dev/auth/server";
 
 export default defineSchema({
-  // Convex Auth tables (users, sessions, accounts, etc.)
-  ...authTables,
-
   gameRooms: defineTable({
     slug: v.string(),
     status: v.union(
@@ -17,15 +13,7 @@ export default defineSchema({
     spectators: v.array(v.object({ id: v.string(), name: v.string() })),
   }).index("by_slug", ["slug"]),
 
-  userStats: defineTable({
-    userId: v.id("users"), // References Convex Auth users table
-    gamesPlayed: v.number(),
-    gamesWon: v.number(),
-    totalPointsTaken: v.number(),
-    moonsShot: v.number(),
-  }).index("by_user", ["userId"]),
-
-  // For presence tracking (replaces Supabase Presence)
+  // Heartbeats, used to detect disconnected players
   playerPresence: defineTable({
     roomSlug: v.string(),
     playerId: v.string(),
