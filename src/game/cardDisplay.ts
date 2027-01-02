@@ -180,18 +180,18 @@ export function getPlayerStartPosition(playerIndex: number): TrickCardPosition {
 }
 
 /**
- * Gets the winner's position for animation (where cards should move to)
+ * Gets the winner's position for animation (where cards should move to).
+ * In pixels, because framer-motion 15 skips the animation for some cards when
+ * it has to convert from pixels to viewport units.
  */
-export function getWinnerPosition(playerIndex: number): {
-  x: number | string;
-  y: number | string;
-} {
-  const positions: Record<number, { x: number | string; y: number | string }> =
-    {
-      0: { x: 0, y: "45vh" }, // Bottom - all the way to bottom player's hand
-      1: { x: "-45vw", y: 0 }, // Left - all the way to left player's hand
-      2: { x: 0, y: "-45vh" }, // Top - all the way to top player's hand
-      3: { x: "45vw", y: 0 }, // Right - all the way to right player's hand
-    };
+export function getWinnerPosition(playerIndex: number): TrickCardPosition {
+  const dx = Math.round(window.innerWidth * 0.45);
+  const dy = Math.round(window.innerHeight * 0.45);
+  const positions: Record<number, TrickCardPosition> = {
+    0: { x: 0, y: dy }, // Bottom - all the way to bottom player's hand
+    1: { x: -dx, y: 0 }, // Left - all the way to left player's hand
+    2: { x: 0, y: -dy }, // Top - all the way to top player's hand
+    3: { x: dx, y: 0 }, // Right - all the way to right player's hand
+  };
   return positions[playerIndex];
 }

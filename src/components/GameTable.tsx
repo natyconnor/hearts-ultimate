@@ -135,17 +135,17 @@ export function GameTable({
             animatingToWinner={animatingToWinner ?? false}
           />
 
+          <GameIndicators
+            gameState={gameState}
+            playerHand={getPlayerAtVisualPosition(0)?.hand || []}
+          />
+
           {/* Player positions */}
 
           {/* Bottom Player (Current User or Watched Player for spectators) - Full fanned hand */}
           <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 pb-2 md:pb-4">
             {getPlayerAtVisualPosition(0) && (
               <div className="flex flex-col items-center" ref={cardHandRef}>
-                {/* Badges above player's hand */}
-                <GameIndicators
-                  gameState={gameState}
-                  playerHand={getPlayerAtVisualPosition(0)?.hand || []}
-                />
                 <CardHand
                   cards={getPlayerAtVisualPosition(0)?.hand || []}
                   isFlipped={false}
