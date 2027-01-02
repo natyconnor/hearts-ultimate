@@ -10,7 +10,9 @@ interface GameIndicatorsProps {
 
 export function GameIndicators({ gameState, playerHand }: GameIndicatorsProps) {
   return (
-    <div className="mb-2 flex flex-col items-center gap-1.5 z-30">
+    // Kept clear of the hand, where raised cards would sit behind the badges:
+    // just above it on phones, in the table's top-left corner otherwise
+    <div className="absolute bottom-64 left-1/2 -translate-x-1/2 md:bottom-auto md:top-8 md:left-8 md:translate-x-0 flex flex-col items-center md:items-start gap-1.5 z-30 pointer-events-none">
       {/* Hearts Broken Indicator */}
       <AnimatePresence>
         {gameState?.heartsBroken && (

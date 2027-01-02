@@ -8,8 +8,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export default defineConfig({
   plugins: [react()],
   test: {
-    // Use happy-dom for component tests (faster than jsdom)
-    environment: "happy-dom",
+    environment: "jsdom",
     globals: true,
     pool: "forks",
     maxWorkers: 1,

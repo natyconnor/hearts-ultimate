@@ -110,9 +110,14 @@ describe("cardDisplay - trick positions", () => {
   it("has correct winner positions", () => {
     const positions = [0, 1, 2, 3].map(getWinnerPosition);
 
+    // Must be plain pixel numbers: viewport units make some cards jump
     positions.forEach((pos) => {
-      expect(pos.x !== undefined).toBe(true);
-      expect(pos.y !== undefined).toBe(true);
+      expect(typeof pos.x).toBe("number");
+      expect(typeof pos.y).toBe("number");
     });
+    expect(positions[0].y).toBeGreaterThan(0);
+    expect(positions[1].x).toBeLessThan(0);
+    expect(positions[2].y).toBeLessThan(0);
+    expect(positions[3].x).toBeGreaterThan(0);
   });
 });
