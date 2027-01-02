@@ -43,6 +43,15 @@ pnpm dev:all
 
 Add `VITE_CONVEX_URL` to `.env.local` from your Convex dashboard.
 
+### Deploying
+
+Vercel runs `pnpm build`, which deploys the Convex backend and then builds the site. `CONVEX_DEPLOY_KEY` must be set twice in Vercel:
+
+- **Production** — a Convex *production* deploy key
+- **Preview** — a Convex *preview* deploy key, so each branch gets its own backend
+
+A preview build that finds a production key stops with an error instead of touching the live backend.
+
 Made with ❤️ by Hearts enthusiast Nathan Connor
 
 ### 📄 License

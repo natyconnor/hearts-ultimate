@@ -646,7 +646,8 @@ export function GameRoom() {
               })()}
           </AnimatePresence>
         )}
-        <AIDebugOverlay />
+        {/* Shows AI players' cards, so it must never reach production */}
+        {import.meta.env.DEV && <AIDebugOverlay />}
 
         {/* Disconnection Overlay - shows when waiting for player to reconnect */}
         <AnimatePresence>
